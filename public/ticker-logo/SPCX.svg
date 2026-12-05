@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SpaceX">
-  <rect width="64" height="64" rx="32" fill="#111820"/>
-  <path d="M11 42c14-9 28-13 42-14-13 5-24 11-35 20l-7-6Z" fill="#fff"/>
-  <path d="M29 25c9-7 17-10 24-11-7 4-12 8-16 14l-8-3Z" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SpaceX">
+  <rect width="512" height="512" fill="#000"/>
+  <path d="M106 358h77c82-92 190-169 329-215v-1c-137 29-285 113-406 216Z" fill="#fff"/>
+  <path d="M111 196h75l58 46-43 20Z" fill="#fff"/>
+  <path d="m263 281 142 77h-78l-86-65Z" fill="#fff"/>
 </svg>
