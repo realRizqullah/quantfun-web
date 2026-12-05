@@ -30,9 +30,9 @@ export default function Navbar() {
           <img
             src="/img/web-logo.png"
             alt="QuantFun Technologies"
-            width={150}
-            height={92}
-            className={`block w-[clamp(90px,80px+5vw,150px)] h-auto ${isPortfolio ? "invert" : ""}`}
+            width={72}
+            height={72}
+            className={`block w-[clamp(56px,4vw,72px)] h-auto ${isPortfolio ? "invert" : ""}`}
           />
         </Link>
 
