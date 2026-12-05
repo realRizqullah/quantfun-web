@@ -1,4 +1,4 @@
-export type Ticker = "S&P500" | "TSM" | "CASH" | "BTC" | "GOOGL" | "MSTR" | "GOTO";
+export type Ticker = "BTC" | "GOOGL" | "TSM" | "SPCX" | "MSTR";
 
 export interface AssetMetadata {
   displayName: string;
@@ -7,16 +7,20 @@ export interface AssetMetadata {
   logoBackground?: string;
 }
 
-/** Public factsheet fields only; no asset values or private accounting data. */
 export interface PortfolioPosition {
   ticker: Ticker;
+  /** Supplied snapshot value in the position's original currency. */
+  currentValue: number;
+  currency: "IDR" | "USD";
+  /** Current value normalized to IDR using the snapshot FX rate. */
+  valueIDR: number;
   allocation: number;
 }
 
 export interface PortfolioSnapshot {
   date: string;
+  fxIDRPerUSD: number;
   totalAUMIDR: number;
-  /** Estimated equivalent using the report's documented working FX rate. */
   totalAUMUSD: number;
   positions: PortfolioPosition[];
 }

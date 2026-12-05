@@ -52,6 +52,8 @@
 .assetIdentity b { font-size: 12px; font-weight: 500; }
 .assetIdentity > span { font-size: 10px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 .weight { font-size: 16px; font-weight: 300; white-space: nowrap; }
+.positionNumbers { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.positionValue { font-size: 10px; line-height: 1.4; color: var(--muted); }
 .roundingNote { font-size: 10px; line-height: 1.7; color: var(--muted); margin-top: 18px; }
 .footer { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; font-size: 10px; line-height: 1.8; color: var(--muted); padding-top: 22px; border-top: 1px solid var(--line); margin-top: 28px; }
 .footer > div { display: flex; flex-direction: column; gap: 4px; }

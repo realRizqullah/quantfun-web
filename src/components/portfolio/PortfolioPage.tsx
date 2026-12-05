@@ -20,7 +20,7 @@ export default function PortfolioPage({ snapshot }: { snapshot: PortfolioSnapsho
             <h2 id="overview-title" className={styles.eyebrow}>Portfolio Overview</h2>
             <p className={styles.aumLabel}>Total Assets Under Management (AUM)</p>
             <p className={styles.equity}>{formatUSD(snapshot.totalAUMUSD)}</p>
-            <p className={styles.secondaryValue}>{formatIDR(snapshot.totalAUMIDR)} <span>· USD equivalent estimated</span></p>
+            <p className={styles.secondaryValue}>{formatIDR(snapshot.totalAUMIDR)} <span>· USD equivalent at IDR {snapshot.fxIDRPerUSD.toLocaleString("en-US")}/USD</span></p>
           </div>
           <div className={styles.exportActions}>
             <a className={styles.exportButton} href={portfolioReportPath(snapshot.date)} download>Download PDF <span aria-hidden="true">↓</span></a>

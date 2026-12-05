@@ -3,8 +3,8 @@ import PortfolioPage from "@/components/portfolio/PortfolioPage";
 import { portfolioSnapshot } from "@/lib/portfolio/portfolio-data";
 
 export const metadata: Metadata = {
-  title: "November 2026 Portfolio Factsheet | QuantFun Technologies",
-  description: "QuantFun Technologies monthly portfolio factsheet for November 2026. Total AUM and percentage asset allocation as of November 1, 2026.",
+  title: "December 2026 Portfolio Snapshot | QuantFun Technologies",
+  description: "QuantFun Technologies portfolio snapshot for December 5, 2026, with supplied holding values and IDR conversions.",
 };
 
 export default function Page() {

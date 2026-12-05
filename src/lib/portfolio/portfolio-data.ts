@@ -1,22 +1,28 @@
-import type { PortfolioSnapshot } from "./portfolio-types";
+import type { PortfolioSnapshot, Ticker } from "./portfolio-types";
 
-const totalAUMIDR = 2693025;
-// Owner-supplied reporting conversion, not a live FX quote.
-const workingIDRPerUSD = 18200;
+const fxIDRPerUSD = 18429;
+const suppliedValues: ReadonlyArray<{ ticker: Ticker; currentValue: number; currency: "IDR" | "USD" }> = [
+  { ticker: "BTC", currentValue: 351_656, currency: "IDR" },
+  { ticker: "GOOGL", currentValue: 42.21, currency: "USD" },
+  { ticker: "TSM", currentValue: 35.44, currency: "USD" },
+  { ticker: "SPCX", currentValue: 22.98, currency: "USD" },
+  { ticker: "MSTR", currentValue: 5.68, currency: "USD" },
+];
 
-/** Public, owner-supplied snapshot. Store only AUM and percentage allocations. */
+const valuesInIDR = suppliedValues.map((position) => ({
+  ...position,
+  valueIDR: position.currency === "USD" ? position.currentValue * fxIDRPerUSD : position.currentValue,
+}));
+const totalAUMIDR = valuesInIDR.reduce((total, position) => total + position.valueIDR, 0);
+
+/** Canonical snapshot from the supplied values; no quantities or cost basis are inferred. */
 export const portfolioSnapshot: PortfolioSnapshot = {
-  date: "2026-11-01",
+  date: "2026-12-05",
+  fxIDRPerUSD,
   totalAUMIDR,
-  totalAUMUSD: totalAUMIDR / workingIDRPerUSD,
-  positions: [
-    // Existing weights rebased proportionally from the prior rounded snapshot.
-    { ticker: "S&P500", allocation: 33.67 },
-    { ticker: "TSM", allocation: 20.31 },
-    { ticker: "CASH", allocation: 14.99 },
-    { ticker: "BTC", allocation: 14.41 },
-    { ticker: "GOOGL", allocation: 8.02 },
-    { ticker: "MSTR", allocation: 7.77 },
-    { ticker: "GOTO", allocation: 0.84 },
-  ],
+  totalAUMUSD: totalAUMIDR / fxIDRPerUSD,
+  positions: valuesInIDR.map((position) => ({
+    ...position,
+    allocation: position.valueIDR / totalAUMIDR * 100,
+  })),
 };

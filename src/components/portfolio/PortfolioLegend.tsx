@@ -1,6 +1,6 @@
 import { assetMetadata } from "@/lib/portfolio/asset-metadata";
 import type { AssetInteraction, PortfolioPosition } from "@/lib/portfolio/portfolio-types";
-import { formatAllocation } from "@/lib/portfolio/portfolio-utils";
+import { formatAllocation, formatIDR, formatUSD } from "@/lib/portfolio/portfolio-utils";
 import styles from "./Portfolio.module.css";
 
 export default function PortfolioLegend({ positions, activeAsset, onActivate }: AssetInteraction & { positions: PortfolioPosition[] }) {
@@ -16,8 +16,12 @@ export default function PortfolioLegend({ positions, activeAsset, onActivate }: 
               <img className={styles.assetLogo} src={assetMetadata[position.ticker].logoPath} style={{ background: assetMetadata[position.ticker].logoBackground }} alt="" width={38} height={38} />
               <i className={styles.swatch} style={{ background: assetMetadata[position.ticker].color }} aria-hidden="true" />
             </span>
-            <span className={styles.assetIdentity}><b>{position.ticker === "CASH" ? "Cash" : position.ticker}</b>{position.ticker !== "CASH" && <span>{assetMetadata[position.ticker].displayName}</span>}</span>
-            <span className={styles.weight}>{formatAllocation(position.allocation)}</span>
+            <span className={styles.assetIdentity}><b>{position.ticker}</b><span>{assetMetadata[position.ticker].displayName}</span></span>
+            <span className={styles.positionNumbers}>
+              <span className={styles.weight}>{formatAllocation(position.allocation)}</span>
+              <span className={styles.positionValue}>{position.currency === "USD" ? formatUSD(position.currentValue) : formatIDR(position.currentValue)}</span>
+              {position.currency === "USD" && <span className={styles.positionValue}>{formatIDR(position.valueIDR)}</span>}
+            </span>
           </button>
         </li>
       ))}
