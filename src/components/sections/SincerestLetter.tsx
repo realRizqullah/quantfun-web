@@ -60,7 +60,7 @@ export default function SincerestLetter() {
               <p className="mt-2 font-serif text-[clamp(10px,9px+0.3vw,12px)] text-white/80 leading-relaxed text-right">
                 Ahsan Rizqullah
                 <br />
-                Founder of Quantfun Technologies
+                From Rotasibumi Technology Investments
               </p>
             </div>
           </div>
