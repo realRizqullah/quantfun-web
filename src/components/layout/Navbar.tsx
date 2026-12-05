@@ -29,11 +29,14 @@ export default function Navbar() {
         >
           <img
             src="/img/web-logo.png"
-            alt="QuantFun Technologies"
+            alt=""
             width={72}
             height={72}
             className={`block w-[clamp(56px,4vw,72px)] h-auto ${isPortfolio ? "invert" : ""}`}
           />
+          <span className="max-w-[96px] text-[9px] leading-[1.2] tracking-[0.12em] uppercase">
+            Quantfun Technologies
+          </span>
         </Link>
 
         <ul className="flex flex-1 flex-wrap items-center justify-end gap-x-[clamp(1.25rem,1rem+3vw,10rem)] gap-y-2 ml-auto">

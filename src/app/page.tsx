@@ -1,14 +1,11 @@
 import Hero from "@/components/sections/Hero";
 import SincerestLetter from "@/components/sections/SincerestLetter";
-import Works from "@/components/sections/Works";
 
 export default function Home() {
   return (
     <main>
       <Hero />
       <SincerestLetter />
-
-      <Works />
 
       <section
         id="curriculum-vitae"
